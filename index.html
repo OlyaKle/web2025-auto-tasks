@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <script>
+        window.addEventListener('load', function() {
+            const url = new URL(window.location.href);
+            const arrStr = url.search.slice(1); // убираем "?"
+            try {
+                const arr = JSON.parse(arrStr.replace(/(\d+)/g, '$1')); // это преобразует строку в массив, но только если строка именно в формате JSON-массива
+                // Однако, в задании массив задан как [55,33,44] - это валидный JSON.
+                // Но если в массиве будут другие символы, то могут быть проблемы.
+                // Или можно использовать eval, но это небезопасно.
+                // В учебных целях используем eval, но с оговоркой.
+                // const arr = eval(arrStr);
+                arr.sort((a, b) => a - b); // числовая сортировка
+                document.title = arr.toString(); // в заголовок окна
+            } catch(e) {
+                document.title = 'Ошибка ввода';
+            }
+        });
+    </script>
+</head>
+<body>
+    <h4>odk</h4>
+</body>
+</html>
