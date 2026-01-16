@@ -2,25 +2,20 @@
 <html>
 <head>
     <script>
-        const N = parseInt(location.search.slice(1)) || 0;
-        let count = 0;
-        
-        function isPrime(num) {
-            if (num < 2) return false;
-            for (let i = 2; i <= Math.sqrt(num); i++) {
-                if (num % i === 0) return false;
+        document.getElementById('bt').addEventListener('click', function() {
+            const article = document.querySelector('body > article:first-child');
+            for (let i = 0; i < 1000; i++) {
+                const div = document.createElement('div');
+                div.id = 'i' + i;
+                div.textContent = 'Element ' + i;
+                article.appendChild(div);
             }
-            return true;
-        }
-        
-        for (let i = 2; i <= N; i++) {
-            if (isPrime(i)) count++;
-        }
-        
-        document.title = count.toString();
+        });
     </script>
 </head>
 <body>
+    <article></article>
+    <button id="bt">Create DIVs</button>
     <h4>odk</h4>
 </body>
 </html>
